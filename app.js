@@ -21,7 +21,7 @@ const span = (p, a, b) => ease((p - a) / (b - a));
   const f = el(defs, 'filter', { id: 'wobble', x: '-5%', y: '-5%', width: '110%', height: '110%' });
   el(f, 'feTurbulence', { type: 'fractalNoise', baseFrequency: '.04', numOctaves: 2, seed: 3 });
   el(f, 'feDisplacementMap', { in: 'SourceGraphic', scale: 5 });
-  const g = el(s, 'g', { fill: 'none', stroke: '#3b3a48', 'stroke-width': 1.5, 'stroke-linecap': 'round', filter: 'url(#wobble)', opacity: .62 });
+  const g = el(s, 'g', { fill: 'none', stroke: '#4a3d28', 'stroke-width': 1.5, 'stroke-linecap': 'round', filter: 'url(#wobble)', opacity: .62 });
   const path = (d, extra = {}) => el(g, 'path', { d, ...extra });
 
   path('M0 370 Q150 290 330 355 T660 345 Q820 270 1000 340 T1320 330 Q1470 290 1600 350', { opacity: .5 });
@@ -64,7 +64,7 @@ const span = (p, a, b) => ease((p - a) / (b - a));
   [[430, 190], [472, 170], [1140, 200], [1180, 222], [1215, 188]].forEach(([x, y]) => path(`M${x - 12} ${y} q6 -8 12 0 q6 -8 12 0`));
 })();
 
-/* ---------- sky-blue drips from the top, like the reference reel ---------- */
+/* ---------- aamras dripping from the top ---------- */
 (function drips() {
   let d = 'M0 0 H1600 V56';
   const lens = [40, 120, 55, 30, 92, 48, 36, 70, 34, 150, 52, 30, 100, 44, 62, 190];
@@ -73,11 +73,11 @@ const span = (p, a, b) => ease((p - a) / (b - a));
     d += ` C${x + 48} 56 ${x + w} 40 ${x + w} 80 L${x + w} ${L} C${x + w} ${L + 22} ${x - w} ${L + 22} ${x - w} ${L} L${x - w} 80 C${x - w} 40 ${x - 48} 56 ${x - 50} 56`;
   }
   const s = $('#drips');
-  el(s, 'path', { d: d + ' Z', fill: '#a8cbea' });
-  [[1550, 232], [150, 196], [950, 226]].forEach(([x, y]) => el(s, 'circle', { cx: x, cy: y, r: 8, fill: '#a8cbea' }));
+  el(s, 'path', { d: d + ' Z', fill: '#f8b431' });
+  [[1550, 232], [150, 196], [950, 226]].forEach(([x, y]) => el(s, 'circle', { cx: x, cy: y, r: 8, fill: '#f8b431' }));
 })();
 
-/* ---------- the film: one tree, start to harvest. Everything is a function of t (seconds) ---------- */
+/* ---------- hero artwork ---------- */
 const hero = $('#hero');
 const defs = el(hero, 'defs');
 const radial = (id, stops, cx = '38%', cy = '32%', r = '75%') => {
@@ -85,248 +85,210 @@ const radial = (id, stops, cx = '38%', cy = '32%', r = '75%') => {
   stops.forEach(([o, c]) => el(g, 'stop', { offset: o, 'stop-color': c }));
 };
 radial('ripe', [[0, '#fff0a0'], [.35, '#ffd23e'], [.72, '#f6a21e'], [1, '#c9650f']]);
+radial('kesar', [[0, '#ffe08a'], [.35, '#ffab2e'], [.75, '#ee7a16'], [1, '#a8430a']]);
+radial('dash', [[0, '#f4f29a'], [.4, '#dcd244'], [.78, '#a9a82c'], [1, '#6d7418']]);
+radial('kalasa', [[0, '#e8f6a8'], [.4, '#bcd85a'], [.75, '#88ac34'], [1, '#4d7020']]);
 radial('raw', [[0, '#d8ee8c'], [.45, '#8fb93c'], [1, '#3f6a1d']]);
-radial('shade', [[0, 'rgba(70,40,10,.35)'], [1, 'rgba(70,40,10,0)']], '50%', '50%', '50%');
+radial('shade', [[0, 'rgba(70,40,10,.38)'], [1, 'rgba(70,40,10,0)']], '50%', '50%', '50%');
 
 const MANGO = 'M0 -128 C62 -142 118 -98 122 -22 C126 52 92 112 36 140 C12 152 -6 148 -26 134 C-84 96 -118 28 -108 -40 C-100 -98 -56 -118 0 -128 Z';
-function mango(parent, fill) {
+function mango(parent, fill = 'ripe', stalk = true) {
   const g = el(parent, 'g');
+  if (stalk) {
+    el(g, 'path', { d: 'M-4 -126 C-6 -148 2 -166 14 -178', fill: 'none', stroke: '#5a3a22', 'stroke-width': 11, 'stroke-linecap': 'round' });
+    el(g, 'path', { d: 'M12 -158 C42 -206 110 -210 146 -188 C116 -142 56 -132 12 -158 Z', fill: '#2f6b32' });
+    el(g, 'path', { d: 'M14 -158 Q80 -178 140 -188', fill: 'none', stroke: '#a9cf4b', 'stroke-width': 2.5 });
+  }
   el(g, 'path', { d: MANGO, fill: `url(#${fill})` });
-  for (let i = 0; i < 45; i++) { const a = rnd(0, 6.28), q = Math.sqrt(rnd()); el(g, 'circle', { cx: Math.cos(a) * q * 92, cy: Math.sin(a) * q * 108, r: rnd(.8, 2.4), fill: '#7a4a0c', opacity: .26 }); }
-  el(g, 'ellipse', { cx: -48, cy: -58, rx: 20, ry: 40, fill: '#fff', opacity: .36, transform: 'rotate(32 -48 -58)' });
+  for (let i = 0; i < 70; i++) { const a = rnd(0, 6.28), q = Math.sqrt(rnd()); el(g, 'circle', { cx: Math.cos(a) * q * 92, cy: Math.sin(a) * q * 108, r: rnd(.8, 2.2), fill: '#7a4a0c', opacity: .28 }); }
+  el(g, 'ellipse', { cx: -48, cy: -58, rx: 20, ry: 40, fill: '#fff', opacity: .38, transform: 'rotate(32 -48 -58)' });
   return g;
 }
 
-const world = el(hero, 'g');                       // camera moves this group
-el(world, 'ellipse', { cx: 500, cy: 885, rx: 300, ry: 36, fill: 'url(#shade)' });
-const soil = el(world, 'path', { d: 'M300 892 Q370 834 500 832 Q630 834 700 892 Q500 918 300 892 Z', fill: '#a4502a' });
-for (let i = 0; i < 80; i++) el(world, 'circle', { cx: rnd(360, 640), cy: rnd(852, 892), r: rnd(1.5, 4.5), fill: '#7d3418' });
+const shadow = el(hero, 'ellipse', { cx: 500, cy: 885, rx: 240, ry: 34, fill: 'url(#shade)' });
 
-const tree = el(world, 'g');
-const wood = el(tree, 'g', { fill: 'none', stroke: '#6b4423', 'stroke-linecap': 'round' });
-// [path, thickness, starts growing, finished]
-const limbs = [
-  ['M500 858 C492 760 512 690 496 560', 42, 1.8, 3.2],
-  ['M500 690 C450 640 410 610 335 535', 23, 2.4, 4], ['M502 660 C560 610 600 580 678 505', 23, 2.5, 4.1],
-  ['M496 580 C480 500 460 450 420 360', 19, 2.7, 4.3], ['M498 590 C530 500 560 440 590 355', 19, 2.8, 4.4],
-  ['M497 565 C500 470 495 400 505 300', 14, 2.9, 4.5],
-].map(([d, w, a, b]) => ({ n: el(wood, 'path', { d, 'stroke-width': w, pathLength: 1, 'stroke-dasharray': '1 1' }), w, a, b }));
-
-const leafShape = len => `M0 0 C${len * .3} ${-len * .24} ${len * .75} ${-len * .18} ${len} 0 C${len * .75} ${len * .2} ${len * .3} ${len * .22} 0 0 Z`;
-const crown = el(tree, 'g');
+/* tree */
+const treeG = el(hero, 'g');
+el(treeG, 'path', { d: 'M330 892 Q380 838 500 836 Q620 838 670 892 Q500 914 330 892 Z', fill: '#a4502a' });
+for (let i = 0; i < 60; i++) el(treeG, 'circle', { cx: rnd(375, 625), cy: rnd(855, 890), r: rnd(1.5, 4.5), fill: '#7d3418' });
+const trunk = el(treeG, 'g', { fill: 'none', stroke: '#6b4423', 'stroke-linecap': 'round' });
+[['M500 858 C492 760 512 690 496 560', 40], ['M500 690 C450 640 410 610 345 540', 22], ['M502 660 C560 610 600 580 668 510', 22], ['M496 580 C480 500 460 450 430 380', 18], ['M498 590 C530 500 560 440 580 370', 18]]
+  .forEach(([d, w]) => el(trunk, 'path', { d, 'stroke-width': w }));
+const canopy = el(treeG, 'g');
 const greens = ['#1f4d2b', '#2c6630', '#3d8038', '#569b3c', '#7ab240'];
-const leaves = Array.from({ length: 640 }, (_, i) => {
-  const a = rnd(0, 6.28), q = Math.sqrt(rnd());
-  const x = 500 + Math.cos(a) * q * 280, y = 410 + Math.sin(a) * q * 215;
-  const lit = clamp(i / 640 * .75 + (900 - x - y) / 900);
-  const n = el(crown, 'path', { d: leafShape(rnd(48, 80)), fill: greens[Math.min(4, Math.floor(lit * 5))] });
-  return { n, x, y, r: rnd(40, 140) + (500 - x) * .18, born: 2.5 + q * 3 + rnd(0, .6), s: -1 };
-});
-// the first two leaves of the sprout
-const sprout = el(world, 'g');
-el(sprout, 'path', { d: 'M500 858 C498 830 502 812 500 790', stroke: '#5d8a2c', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' });
-el(sprout, 'path', { d: leafShape(92), fill: '#569b3c', transform: 'translate(500 794) rotate(-152)' });
-el(sprout, 'path', { d: leafShape(92), fill: '#7ab240', transform: 'translate(500 794) rotate(-28)' });
+const leaf = (parent, x, y, len, ang, fill) =>
+  el(parent, 'path', { d: `M0 0 C${len * .3} ${-len * .24} ${len * .75} ${-len * .18} ${len} 0 C${len * .75} ${len * .2} ${len * .3} ${len * .22} 0 0 Z`, fill, transform: `translate(${x} ${y}) rotate(${ang})` });
+for (let i = 0; i < 620; i++) {
+  const t = i / 620, a = rnd(0, 6.28), q = Math.sqrt(rnd());
+  const x = 500 + Math.cos(a) * q * 270, y = 400 + Math.sin(a) * q * 210;
+  const lit = clamp(t * .75 + (500 - x + 400 - y) / 900);
+  leaf(canopy, x, y, rnd(48, 78), rnd(40, 140) + (x - 500) * -.18, greens[Math.min(4, Math.floor(lit * 5))]);
+}
 
-const SPOTS = [[352, 350], [468, 265], [604, 300], [676, 425], [545, 430], [402, 470], [296, 425], [606, 525], [478, 365]];
-const flowers = [...SPOTS, [420, 270], [560, 240], [660, 330], [340, 520], [540, 525]].map(([x, y], i) => {
-  const g = el(world, 'g');
-  el(g, 'path', { d: 'M0 24 L0 -66', stroke: '#b9803a', 'stroke-width': 4, fill: 'none' });
-  for (let k = 0; k < 100; k++) {
-    const h = rnd(), w = 38 * (h * .85 + .15);
-    el(g, 'circle', { cx: rnd(-w, w), cy: -70 + h * 94, r: rnd(2.5, 5.8), fill: ['#fff4c2', '#f7dc78', '#eec65a', '#fffbe8'][Math.floor(rnd(0, 4))] });
+/* blossom panicles */
+const SPOTS = [[352, 345], [468, 268], [600, 300], [668, 420], [545, 425], [405, 465], [300, 425], [600, 520], [478, 365]];
+const flowers = SPOTS.map(([x, y]) => {
+  const g = el(hero, 'g');
+  el(g, 'path', { d: 'M0 20 L0 -66', stroke: '#b9803a', 'stroke-width': 4, fill: 'none' });
+  for (let i = 0; i < 110; i++) {
+    const h = rnd(), w = 36 * (h * .85 + .15);
+    el(g, 'circle', { cx: rnd(-w, w), cy: -70 + h * 92, r: rnd(2.5, 5.5), fill: ['#fff4c2', '#f7dc78', '#eec65a', '#fffbe8'][Math.floor(rnd(0, 4))] });
   }
-  return { g, x, y, born: 11.2 + i * .17 };
-});
-const petals = Array.from({ length: 40 }, () => ({ n: el(world, 'circle', { r: rnd(3, 6), fill: '#f7dc78' }), x: rnd(300, 700), y: rnd(280, 520), at: rnd(14.4, 16.4) }));
-const bees = [0, 1, 2].map(i => {
-  const g = el(world, 'g');
-  el(g, 'ellipse', { cx: -4, cy: -11, rx: 9, ry: 13, fill: '#fff', opacity: .85 });
-  el(g, 'ellipse', { rx: 15, ry: 10, fill: '#f2b21f' });
-  el(g, 'path', { d: 'M-3 -9 V9 M6 -8 V8', stroke: '#2c2417', 'stroke-width': 4 });
-  return { g, cx: [390, 590, 480][i], cy: [330, 400, 500][i] };
+  return { g, x, y };
 });
 
-const crateBack = el(world, 'path', { d: 'M215 700 L785 700 L760 760 L240 760 Z', fill: '#7a4a22' });
-const PILE = [[322, 718], [441, 712], [560, 720], [678, 714], [382, 662], [504, 656], [626, 666], [446, 602], [562, 606]];
+/* fruit on the tree */
 const fruits = SPOTS.map(([x, y], i) => {
-  const g = el(world, 'g');
-  const stalk = el(g, 'path', { d: 'M0 -150 Q10 -100 0 -66', stroke: '#6b7a2a', 'stroke-width': 8, fill: 'none' });
-  const body = el(g, 'g');
-  mango(body, 'raw');
-  const gold = mango(body, 'ripe');
-  return { g, gold, stalk, x, y: y + 20 + (i % 3) * 12, to: PILE[i], drop: 22.4 + i * .22, born: 15 + i * .14 };
+  const outer = el(hero, 'g');
+  el(outer, 'path', { d: `M0 0 Q6 28 0 ${44 + (i % 3) * 12}`, stroke: '#6b7a2a', 'stroke-width': 4, fill: 'none' });
+  const holder = el(outer, 'g', { transform: `translate(0 ${96 + (i % 3) * 12}) scale(.4)` });
+  const green = mango(holder, 'raw', false), gold = mango(holder, 'ripe', false);
+  return { outer, green, gold, x, y: y - 40 };
 });
 
-const crate = el(world, 'g');
-el(crate, 'path', { d: 'M215 736 L785 736 L752 905 L248 905 Z', fill: '#b97a3d' });
-[736, 794, 852].forEach((y, i) => el(crate, 'path', { d: `M${215 + i * 11} ${y} L${785 - i * 11} ${y} L${775 - i * 11} ${y + 50} L${225 + i * 11} ${y + 50} Z`, fill: '#cf9150', stroke: '#8a5526', 'stroke-width': 4 }));
-el(crate, 'circle', { cx: 500, cy: 819, r: 64, fill: '#fffbfa', stroke: '#8a5526', 'stroke-width': 5 });
-el(crate, 'image', { href: 'mark.svg', x: 457, y: 764, width: 86, height: 110 });
-const lid = el(world, 'g');
-el(lid, 'path', { d: 'M222 742 C222 540 360 500 500 500 C640 500 778 540 778 742 Z', fill: '#cf9150', stroke: '#8a5526', 'stroke-width': 6 });
-[330, 415, 585, 670].forEach(x => el(lid, 'path', { d: `M${x} ${Math.abs(x - 500) < 100 ? 520 : 560} V736`, stroke: '#8a5526', 'stroke-width': 3, opacity: .55 }));
-el(lid, 'rect', { x: 322, y: 590, width: 356, height: 100, rx: 50, fill: '#fffbfa' });
-el(lid, 'text', { x: 500, y: 642, 'text-anchor': 'middle', 'font-family': 'Poppins, sans-serif', 'font-weight': 700, 'font-size': 50, fill: '#1f4d2b' }).innerHTML = 'moksh<tspan fill="#e8791e">aam</tspan>';
-el(lid, 'text', { x: 500, y: 673, 'text-anchor': 'middle', 'font-family': 'Poppins, sans-serif', 'font-size': 20, fill: '#243252' }).textContent = 'packed from your tree';
-
-/* weather and time (outside the camera) */
-const clouds = el(hero, 'g');
-const cloud = [[190, 150, -1], [500, 85, 1], [810, 165, 1]].map(([x, y, from]) => {
-  const g = el(clouds, 'g');
-  el(g, 'path', { d: 'M-150 40 C-190 40 -190 -22 -128 -20 C-126 -82 -34 -96 -8 -48 C30 -96 128 -70 112 -16 C180 -30 190 40 128 40 Z', fill: '#8fa6c4' });
-  return { g, x, y, from };
-});
+/* rain and drip */
 const rain = el(hero, 'g', { stroke: '#4f8fb5', 'stroke-width': 5, 'stroke-linecap': 'round' });
-const drops = Array.from({ length: 90 }, () => ({ n: el(rain, 'line'), x: rnd(30, 970), y: rnd(0, 760), v: rnd(.8, 1.25) }));
-const sun = el(hero, 'circle', { r: 56, fill: '#f2b640' });
-const moon = el(hero, 'g');
-el(moon, 'path', { d: 'M18 -62 A66 66 0 1 0 64 40 A52 52 0 1 1 18 -62 Z', fill: '#f3f0e2' });
-[[-90, -80], [100, -50], [-40, 90], [140, 60], [-130, 20]].forEach(([x, y]) => el(moon, 'circle', { cx: x, cy: y, r: 4, fill: '#fff' }));
+const drops = Array.from({ length: 46 }, () => ({ n: el(rain, 'line'), x: rnd(150, 850), y: rnd(0, 700), v: rnd(.7, 1.3) }));
+const drip = el(hero, 'g');
+el(drip, 'path', { d: 'M80 868 C240 850 340 884 452 868', stroke: '#2b2417', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' });
+const dripDrops = [0, 1, 2].map(() => el(drip, 'path', { d: 'M0 -14 C8 -2 11 2 11 7 A11 11 0 0 1 -11 7 C-11 2 -8 -2 0 -14 Z', fill: '#4f8fb5' }));
+const wet = el(drip, 'ellipse', { cx: 452, cy: 888, rx: 50, ry: 9, fill: '#5d2410', opacity: .5 });
+
+/* six month dial */
 const dial = el(hero, 'g');
-el(dial, 'circle', { cx: 880, cy: 150, r: 84, fill: '#fffbfa', stroke: '#243252', 'stroke-width': 4 });
-const C = 2 * Math.PI * 67;
-const arc = el(dial, 'circle', { cx: 880, cy: 150, r: 67, fill: 'none', stroke: '#a8503a', 'stroke-width': 14, 'stroke-dasharray': C, transform: 'rotate(-90 880 150)' });
-el(dial, 'text', { x: 880, y: 126, 'text-anchor': 'middle', 'font-family': 'Poppins, sans-serif', 'font-size': 19, fill: '#2c2f3d' }).textContent = 'month';
-const monthNo = el(dial, 'text', { x: 880, y: 182, 'text-anchor': 'middle', 'font-family': 'Fraunces, serif', 'font-size': 58, 'font-weight': 700, fill: '#243252' });
+el(dial, 'circle', { cx: 850, cy: 250, r: 92, fill: '#fffaf0', stroke: '#1f4d2b', 'stroke-width': 4 });
+const C = 2 * Math.PI * 74;
+const arc = el(dial, 'circle', { cx: 850, cy: 250, r: 74, fill: 'none', stroke: '#f6a21e', 'stroke-width': 15, 'stroke-dasharray': C, transform: 'rotate(-90 850 250)' });
+const monthNo = el(dial, 'text', { x: 850, y: 281, 'text-anchor': 'middle', 'font-family': 'Fraunces, serif', 'font-size': 64, 'font-weight': 700, fill: '#1f4d2b' });
+el(dial, 'text', { x: 850, y: 222, 'text-anchor': 'middle', 'font-family': 'Poppins, sans-serif', 'font-size': 19, fill: '#2b2417' }).textContent = 'month';
 
-/* ---------- draw one moment ---------- */
-const LENGTH = 29;
-const CHAPTERS = [0, 3, 8, 11.4, 15.2, 22];        // when each caption starts
-const copies = [...document.querySelectorAll('.copy')];
-const bars = [...document.querySelectorAll('.bars button')];
-const stage = $('.stage');
-const set = (n, x, y, s = 1, r = 0) => n.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${Math.max(s, .001)})`);
+/* the big mango (hero + finale) and the variety line-up */
+const big = el(hero, 'g'); mango(big);
+const line = el(hero, 'g');
+const kinds = [['ripe', 'Banganapalli', 'బంగాణపల్లి', 1.08, 1], ['dash', 'Dasheri', 'దషేరి', .8, 1.22], ['kesar', 'Kesar', 'కేసరి', .92, .98], ['kalasa', 'Panchadara Kalasa', 'పంచదార కలశ', .8, 1]]
+  .map(([fill, en, te, w, h], i) => {
+    const g = el(line, 'g'), m = el(g, 'g');
+    mango(m, fill).setAttribute('transform', `scale(${w * .74} ${h * .74})`);
+    const label = (txt, y, size, font, colour) => { el(g, 'text', { x: 0, y, 'text-anchor': 'middle', 'font-size': size, 'font-family': font, 'font-weight': 700, fill: colour, stroke: '#fbf3e2', 'stroke-width': 8, 'paint-order': 'stroke' }).textContent = txt; };
+    label(en, 172, 28, 'Fraunces, serif', '#1f4d2b');
+    label(te, 214, 26, '"Noto Serif Telugu", serif', '#a8480b');
+    return g;
+  });
+
+/* crate */
+const crateBack = el(hero, 'g');
+el(crateBack, 'path', { d: 'M215 640 L785 640 L760 700 L240 700 Z', fill: '#7a4a22' });
+const heap = el(hero, 'g');
+const pile = [[320, 650, -30], [440, 645, 12], [560, 652, -14], [678, 646, 28], [380, 595, 20], [505, 590, -22], [625, 598, 8], [445, 535, -10], [560, 538, 24]]
+  .map(([x, y, r], i) => { const g = el(heap, 'g'); mango(g, i % 4 === 2 ? 'kesar' : 'ripe', i > 6); return { g, x, y, r }; });
+const crate = el(hero, 'g');
+el(crate, 'path', { d: 'M215 668 L785 668 L752 880 L248 880 Z', fill: '#b97a3d' });
+[668, 742, 816].forEach((y, i) => el(crate, 'path', { d: `M${215 + i * 11.5} ${y} L${785 - i * 11.5} ${y} L${774 - i * 11.5} ${y + 58} L${226 + i * 11.5} ${y + 58} Z`, fill: '#cf9150', stroke: '#8a5526', 'stroke-width': 4 }));
+el(crate, 'circle', { cx: 500, cy: 774, r: 78, fill: '#fffaf0', stroke: '#8a5526', 'stroke-width': 5 });
+el(crate, 'image', { href: 'mark.svg', x: 447, y: 706, width: 106, height: 136 });
+
+/* ---------- scroll choreography ---------- */
+const story = $('#story'), copies = [...document.querySelectorAll('.copy')];
+const mobile = matchMedia('(max-width:820px)');
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const set = (n, x, y, s = 1, r = 0) => n.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${s})`);
+const grow = (n, ox, oy, s) => n.setAttribute('transform', `translate(${ox} ${oy}) scale(${Math.max(s, .001)}) translate(${-ox} ${-oy})`);
 const show = (n, o) => { n.style.opacity = o; n.style.display = o < .01 ? 'none' : ''; };
-const lerp = (a, b, k) => a + (b - a) * k;
-// camera: [time, zoom, centre y]
-const CAMERA = [[0, 2.1, 800], [3, 1.9, 770], [7.8, 1, 500], [11.2, 1, 500], [13.4, 1.42, 400], [15.4, 1.42, 410], [17.6, 1.1, 470], [29, 1.02, 520]];
-function camera(t) {
-  let i = 1; while (i < CAMERA.length - 1 && t > CAMERA[i][0]) i++;
-  const [a, za, ya] = CAMERA[i - 1], [b, zb, yb] = CAMERA[i], k = ease((t - a) / (b - a));
-  const z = lerp(za, zb, k), y = lerp(ya, yb, k);
-  world.setAttribute('transform', `translate(500 ${lerp(y, 500, 1 - 1 / z) }) scale(${z}) translate(-500 ${-y})`);
+let p = 0, target = 0, raining = 0, scene = -1;
+
+function read() {
+  const r = story.getBoundingClientRect();
+  const travel = r.height - innerHeight;                   // 0 while the window has no size yet
+  target = travel > 0 ? clamp(-r.top / travel) * 6 : 0;    // 0..6, one unit per scene
 }
 
-function draw(t) {
-  camera(t);
-  // sprout, then trunk, branches and leaves
-  const up = span(t, -.8, 1.8);
-  // the whole young tree rises from the soil, so leaves never float
-  tree.setAttribute('transform', `translate(500 858) scale(${.2 + .8 * span(t, 1.8, 7)}) translate(-500 -858)`);
-  show(sprout, 1 - span(t, 2.6, 3.4));
-  sprout.setAttribute('transform', `translate(500 858) scale(${.5 + up * .8 + span(t, 1.8, 3) * .3}) translate(-500 -858)`);
-  limbs.forEach(l => {
-    const k = span(t, l.a, l.b);
-    l.n.setAttribute('stroke-dashoffset', 1 - k);
-    l.n.setAttribute('stroke-width', l.w * (.5 + .5 * span(t, l.a, l.b + 2.5)));
-    show(l.n, k > 0 ? 1 : 0);
-  });
-  leaves.forEach(f => {
-    const s = Math.round(span(t, f.born, f.born + .9) * 100) / 100;
-    if (s !== f.s) { f.s = s; set(f.n, f.x, f.y, s, f.r); show(f.n, s); }
-  });
-  const wind = span(t, 8, 9) * (1 - span(t, 10.6, 11.6));
-  crown.setAttribute('transform', `rotate(${Math.sin(t * 2.1) * (.5 + wind * 1.6)} 500 640)`);
+function draw(time) {
+  // intro: big mango rolls in, then shrinks into the soil where the tree grows
+  const intro = calm.matches ? 1 : ease(time / 1400);
+  const sink = span(p, .15, .85);
+  show(big, 1 - span(p, .65, .9));
+  set(big, 500 + (1 - intro) * -520, 600 + sink * 250 + (calm.matches ? 0 : Math.sin(time / 900) * 8 * (1 - sink)), 1.75 - sink * 1.55, (1 - intro) * -320 + sink * 90);
 
-  // rain
-  const grey = span(t, 7.6, 8.6) * (1 - span(t, 10.8, 11.8));
-  cloud.forEach(c => { show(c.g, grey); set(c.g, c.x + c.from * (1 - grey) * 520 + Math.sin(t + c.x) * 8, c.y, 1.05); });
-  const wet = span(t, 8.3, 8.8) * (1 - span(t, 10.8, 11.4));
-  show(rain, wet);
-  drops.forEach(d => {
-    const y = (d.y + t * 700 * d.v) % 760;
-    d.n.setAttribute('x1', d.x); d.n.setAttribute('y1', y + 130); d.n.setAttribute('x2', d.x - 7); d.n.setAttribute('y2', y + 162);
-  });
-  soil.setAttribute('fill', grey > .5 ? '#823a1d' : '#a4502a');
+  const treeIn = span(p, .55, 1.05), treeOut = span(p, 4.5, 4.85);
+  show(treeG, treeIn * (1 - treeOut));
+  grow(treeG, 500, 880, .35 + treeIn * .65);
+  grow(trunk, 500, 858, .5 + span(p, .6, 1.2) * .5);
+  grow(canopy, 500, 520, .3 + span(p, .7, 1.45) * .7);
 
-  // పూత
-  const fall = span(t, 14.8, 16.6);
   flowers.forEach((f, i) => {
-    const s = span(t, f.born, f.born + .8);
-    show(f.g, s * (1 - span(t, 15 + i * .08, 16.2 + i * .08)));
-    set(f.g, f.x, f.y, s * 1.15, Math.sin(t * 1.7 + i) * 4);
+    const s = span(p, 1.5 + i * .04, 1.85 + i * .04), gone = span(p, 3.35, 3.75);
+    show(f.g, s * (1 - gone));
+    set(f.g, f.x, f.y, s * 1.15);
   });
-  petals.forEach((q, i) => {
-    const k = clamp((t - q.at) / 2.2);
-    show(q.n, k > 0 && k < 1 ? 1 - k * k : 0);
-    q.n.setAttribute('cx', q.x + Math.sin(k * 8 + i) * 26); q.n.setAttribute('cy', q.y + k * k * (870 - q.y));
-  });
-  const buzz = span(t, 12.2, 12.8) * (1 - span(t, 14.8, 15.4));
-  bees.forEach((b, i) => { show(b.g, buzz); set(b.g, b.cx + Math.cos(t * 2.4 + i * 2) * 70, b.cy + Math.sin(t * 4.1 + i) * 32, 1.1); });
-
-  // mangoes swell, ripen, then drop into the crate
-  const ripen = span(t, 19, 21.4);
   fruits.forEach((f, i) => {
-    const s = span(t, f.born, f.born + 3.6);
-    const d = clamp((t - f.drop) / .75), g = d * d;
-    show(f.g, s > 0 ? 1 : 0);
-    set(f.g, lerp(f.x, f.to[0], d), lerp(f.y, f.to[1], g), .1 + s * .34 + d * .12, d * (i % 2 ? 22 : -18) + (d ? 0 : Math.sin(t * 1.9 + i) * 3));
-    show(f.gold, ripen);
-    show(f.stalk, d ? 0 : 1);
+    const s = span(p, 3.4 + i * .02, 4.2 + i * .02), gold = span(p, 4.05, 4.45);
+    show(f.outer, s * (1 - treeOut));
+    set(f.outer, f.x, f.y, .35 + s * .65, calm.matches ? 0 : Math.sin(time / 800 + i) * 3);
+    f.green.style.opacity = 1; f.gold.style.opacity = gold;
   });
-  const box = span(t, 21.4, 22.4);
-  [crateBack, crate].forEach(n => { show(n, box); n.setAttribute('transform', `translate(0 ${(1 - box) * 320})`); });
-  const shut = span(t, 25.6, 26.5);
-  show(lid, shut > 0 ? 1 : 0);
-  lid.setAttribute('transform', `translate(0 ${(1 - shut) * -760}) rotate(${(1 - shut) * -10} 500 700)`);
-  fruits.forEach(f => { if (shut > .96) show(f.g, 0); });
 
-  // six months: one night passes while the fruit grows
-  const night = span(t, 16.8, 17.8) * (1 - span(t, 19, 20));
-  const sky = $('#dusk');
-  sky.setAttribute('fill', night > 0 ? '#1b2744' : '#b9d0ea');
-  sky.setAttribute('opacity', night > 0 ? night * .96 : grey * .85);
-  stage.classList.toggle('night', night > .5);
-  const arcK = clamp((t - 15.2) / 6);
-  const days = span(t, 15.2, 15.8) * (1 - span(t, 21.2, 22));
-  show(dial, days);
-  arc.setAttribute('stroke-dashoffset', C * (1 - arcK));
-  monthNo.textContent = Math.max(1, Math.ceil(arcK * 6));
-  const wide = !matchMedia('(max-width:820px)').matches;
-  show(moon, night * days); set(moon, wide ? 130 : 175, 170);
-  show(sun, (1 - night) * Math.max(days, span(t, 11.8, 12.8) * (1 - span(t, 15, 15.6)))); sun.setAttribute('cx', wide ? 130 : 175); sun.setAttribute('cy', 170);
-  dial.setAttribute('transform', wide ? '' : 'translate(-55 0)');
+  raining = span(p, 2.55, 2.8) * (1 - span(p, 3.0, 3.2));
+  show(rain, raining);
+  drops.forEach(d => {
+    const y = calm.matches ? d.y : (d.y + time * .45 * d.v) % 700;
+    d.n.setAttribute('x1', d.x); d.n.setAttribute('y1', y + 120); d.n.setAttribute('x2', d.x - 6); d.n.setAttribute('y2', y + 148);
+  });
+  show(drip, span(p, 3.0, 3.2) * (1 - span(p, 3.45, 3.65)));
+  dripDrops.forEach((n, i) => set(n, 452, 862 + ((time / 700 + i / 3) % 1) * 22, .9));
+  wet.setAttribute('rx', 40 + Math.sin(time / 500) * 8);
 
-  // captions and progress
-  copies.forEach((c, i) => {
-    const a = CHAPTERS[i], b = CHAPTERS[i + 1] ?? 1e6;
-    const arrive = i ? span(t, a + .1, a + .7) : 1;
-    const o = arrive * (1 - span(t, b - .35, b));
-    c.style.opacity = o;
-    c.style.visibility = o < .02 ? 'hidden' : 'visible';
-    c.style.setProperty('--lift', `${(1 - arrive) * 26}px`);
+  show(dial, span(p, 3.55, 3.8) * (1 - treeOut));
+  const months = span(p, 3.6, 4.45);
+  arc.setAttribute('stroke-dashoffset', C * (1 - months));
+  monthNo.textContent = Math.max(1, Math.ceil(months * 6));
+  dial.setAttribute('transform', mobile.matches ? 'translate(-70 -40)' : '');
+  $('#dusk').setAttribute('opacity', (span(p, 2.45, 2.75) - span(p, 3.0, 3.3)) * .55);
+
+  const varIn = span(p, 4.6, 5.0), varOut = span(p, 5.45, 5.8);
+  show(line, varIn * (1 - varOut));
+  kinds.forEach((g, i) => {
+    const wide = [[170, 520], [390, 520], [610, 520], [840, 520]][i];
+    const tall = [[330, 350], [670, 350], [330, 750], [670, 750]][i];
+    const [x, y] = mobile.matches ? tall : wide;
+    set(g, 500 + (x - 500) * varIn, y + Math.sin(time / 900 + i * 1.6) * (calm.matches ? 0 : 8), mobile.matches ? 1.02 : .92);
   });
-  bars.forEach((n, i) => {
-    const a = CHAPTERS[i], b = CHAPTERS[i + 1] ?? LENGTH;
-    n.style.setProperty('--fill', `${clamp((t - a) / (b - a)) * 100}%`);
+
+  const box = span(p, 5.5, 5.8);
+  [crateBack, crate].forEach(n => { show(n, box); n.setAttribute('transform', `translate(0 ${(1 - box) * 260})`); });
+  pile.forEach((m, i) => {
+    const s = span(p, 5.65 + i * .028, 5.82 + i * .028);
+    show(m.g, s > 0 ? 1 : 0);
+    set(m.g, m.x, m.y - (1 - s) * 700, .62, m.r + (1 - s) * 180);
   });
+
+  shadow.setAttribute('rx', 170 + treeIn * 120);
+  show(shadow, 1 - varIn * (1 - varOut));
 }
 
-/* ---------- player ---------- */
-const filming = new URLSearchParams(location.search).has('render');
-const toggle = $('#toggle');
-let t = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, last = 0, visible = true;
-const label = () => { toggle.textContent = t >= LENGTH ? 'Replay' : playing ? 'Pause' : 'Play'; };
-function tick(now) {
-  const dt = Math.min(.1, (now - last) / 1000 || 0);
-  last = now;
-  if (playing && visible && t < LENGTH) { t = Math.min(LENGTH, t + dt); label(); }
-  if (visible) draw(t);
-  requestAnimationFrame(tick);
+function frame(time) {
+  p = calm.matches ? target : p + (target - p) * .14;
+  const now = Math.min(6, Math.floor(p + .45));
+  if (now !== scene) { scene = now; copies.forEach(c => c.classList.toggle('on', +c.dataset.s === scene)); }
+  $('.rail i').style.height = (p / 6 * 100) + '%';
+  $('.hint').textContent = scene === 6 ? 'start again ↑' : 'tap ↓';
+  if (story.getBoundingClientRect().bottom > 0) draw(time);
+  requestAnimationFrame(frame);
 }
-toggle.addEventListener('click', () => { if (t >= LENGTH) { t = 0; playing = true; } else playing = !playing; label(); });
-bars.forEach((n, i) => n.addEventListener('click', () => { t = CHAPTERS[i] + (playing ? 0 : 2.6); label(); }));
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
-if (filming) {
-  document.body.classList.add('filming');
-  window.seek = draw;
-  draw(0);
-} else {
-  if (!playing) t = LENGTH;
-  label();
-  requestAnimationFrame(tick);
-}
+addEventListener('scroll', read, { passive: true });
+addEventListener('resize', read);
+read(); p = target; requestAnimationFrame(frame);
+
+/* ---------- tap to move one scene ---------- */
+let goal = 0, tapped = -1e4;
+$('.stage').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const travel = story.offsetHeight - innerHeight;
+  read();                                    // use where the page is right now
+  const from = e.timeStamp - tapped < 1200 ? goal : Math.floor(target + .05);   // quick taps keep moving on
+  const next = from >= 6 ? 0 : from + 1;
+  goal = next; tapped = e.timeStamp;
+  scrollTo({ top: story.offsetTop + next / 6 * travel, behavior: calm.matches ? 'auto' : 'smooth' });
+});
 
 /* ---------- booking ---------- */
 $('#wa').addEventListener('click', e => {
